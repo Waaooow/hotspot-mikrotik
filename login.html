@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hotspot SMK Walisongo Pecangaan</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="login-container">
+    <div class="header">
+        <img src="img/logosmkw9.png" alt="Logo SMK">
+        <h2>WiFi SMK Walisongo</h2>
+        <p>Silahkan login untuk akses internet</p>
+    </div>
+
+    <form name="login" action="$(link-login-only)" method="post" $(if chap-id) onSubmit="return doLogin()" $(endif)>
+        <input type="hidden" name="dst" value="$(link-orig)" />
+        <input type="hidden" name="popup" value="true" />
+
+        <div class="input-group">
+            <input name="username" type="text" placeholder="Username / NIS" required/>
+        </div>
+        <div class="input-group">
+            <input name="password" type="password" placeholder="Password" required/>
+        </div>
+
+        <button type="submit" class="btn-login">LOGIN</button>
+    </form>
+
+    <div class="divider"><span>ATAU</span></div>
+
+    <a href="https://hotspotsmkw9.alfinhabib.site/auth-google/index.php" class="btn-google">
+        <img src="https://www.gstatic.com/images/branding/product/2x/googleg_48dp.png" alt="G">
+        Login dengan Google
+    </a>
+
+    <div class="footer">
+        <p>$(if error)<span class="error">$(error)</span>$(endif)</p>
+        <p>&copy; 2026 Unit TKJ Walisongo</p>
+    </div>
+</div>
+
+$(if chap-id)
+<script type="text/javascript" src="md5.js"></script>
+<script type="text/javascript">
+    function doLogin() {
+        document.login.username.value = document.login.username.value;
+        document.login.password.value = hexMD5('$(chap-id)' + document.login.password.value + '$(chap-challenge)');
+        return true;
+    }
+</script>
+$(endif)
+
+</body>
+</html>
